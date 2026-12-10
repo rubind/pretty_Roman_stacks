@@ -1,0 +1,24 @@
+{
+  "shape": [
+    71694,
+    74884
+  ],
+  "wcs_header": {
+    "WCSAXES": 2,
+    "CRPIX1": 39202.0,
+    "CRPIX2": 14456.0,
+    "CDELT1": -3.0555555555556e-05,
+    "CDELT2": 3.0555555555556e-05,
+    "CUNIT1": "deg",
+    "CUNIT2": "deg",
+    "CTYPE1": "RA---TAN",
+    "CTYPE2": "DEC--TAN",
+    "CRVAL1": 83.825411409779,
+    "CRVAL2": -6.029762070345,
+    "LONPOLE": 180.0,
+    "LATPOLE": -6.029762070345,
+    "MJDREF": 0.0,
+    "RADESYS": "ICRS"
+  },
+  "pixel_scale_arcsec": 0.11
+}
