@@ -198,7 +198,7 @@ def fit():
     for index in range(TILE_JOBS):
         tileset.extend(json.loads(Path(f'tiles/batch_{index:02}.json').read_text()))
     tileset.sort(key=lambda t: t['input'])
-    assert len(tileset) == len(info) == 432 and set(info) == {t['input'] for t in tileset}
+    assert len(tileset) == len(info) and set(info) == {t['input'] for t in tileset}
     wcs = WCS(grid_info['wcs_header'])
     errors = []
     for tile in tileset:
@@ -340,7 +340,7 @@ def assemble():
     shape = tuple(grid_info['shape'])
     slabs = [Path('slabs') / f'{index:02}' for index in range(SLABS)]
     reports = [json.loads((slab/'complete.json').read_text()) for slab in slabs]
-    histogram = np.zeros(433, dtype=np.int64)
+    histogram = np.zeros(len(grid_info['inputs']) + 1, dtype=np.int64)
     for i, report in enumerate(reports):
         assert tuple(report['rows']) == partition(i,shape[0])
         hist = report['history']

@@ -24,18 +24,23 @@ def versions():
     return recorded
 
 
-def verify(directory, band, reference):
+def verify(directory, band, reference, original):
     record = json.loads((directory / "stack_report.json").read_text())
     grid = json.loads((directory / "grid.json").read_text())
     product = directory / f"orion_{band}_stack.fits"
     assert product.stat().st_size == record["bytes"]
-    assert record["astrometric_model"] == "SHAREDQ" and record["model_registered"] == 432
+    ninputs = len(grid["inputs"])
+    subset = directory / "subset.json"
+    excluded = json.loads(subset.read_text())["excluded"] if subset.exists() else []
+    assert record["astrometric_model"] == "SHAREDQ" and record["model_registered"] == ninputs
+    assert ninputs == 432 - len(excluded)
+    assert not set(excluded) & {Path(row["path"]).name for row in grid["inputs"]}
     assert grid["wcs_header"] == reference["wcs_header"] and grid["shape"] == reference["shape"]
     with fits.open(product, memmap=True) as hdus:
         assert [h.name for h in hdus] == list(PLANES)
         for h in hdus:
             assert h.header["BITPIX"] == PLANES[h.name]
-            assert h.header["ASTMODEL"] == "SHAREDQ" and h.header["NMODEL"] == 432
+            assert h.header["ASTMODEL"] == "SHAREDQ" and h.header["NMODEL"] == ninputs and h.header["NCOMBINE"] == ninputs
             assert h.header["FILTER"] == band.upper() and list(h.shape) == reference["shape"]
             assert all(h.header[k] == v for k, v in reference["wcs_header"].items())
             assert h.header["CHECKSUM"] != "0000000000000000" and "DATASUM" in h.header
@@ -55,7 +60,11 @@ def verify(directory, band, reference):
         r["astrometry"]["inverse_error_pixels"] for r in grid["inputs"])
     compact["maximum_model_correction_pixels"] = max(
         r["astrometry"]["max_correction_pixels"] for r in grid["inputs"])
-    compact["overlap_astrometry"] = json.loads((directory / "overlap_astrometry.json").read_text())
+    compact["excluded_inputs"] = excluded
+    compact["overlap_astrometry"] = [
+        row for row in json.loads((original / "overlap_astrometry.json").read_text())
+        if row["file"] not in excluded
+    ]
     print(band.upper(), "verified", compact["valid_pixels"], "covered pixels", flush=True)
     return compact
 
@@ -64,11 +73,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_directory", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--subset", action="append", default=[], metavar="BAND=DIRECTORY",
+                        help="Use the subset directory for this band")
     args = parser.parse_args()
+    subsets = {band.lower(): Path(path) for band, path in (value.split("=", 1) for value in args.subset)}
+    if set(subsets) - set(BANDS):
+        parser.error("Unknown filter in --subset")
     reference = json.loads((args.run_directory / "reference_grid.json").read_text())
     report = {"environment": versions(), "reference_grid": reference, "bands": {}}
     for band in BANDS:
-        report["bands"][band.upper()] = verify(args.run_directory / band, band, reference)
+        original = args.run_directory / band
+        report["bands"][band.upper()] = verify(subsets.get(band, original), band, reference, original)
     temp = args.output.with_suffix(".tmp")
     temp.write_text(json.dumps(report, indent=2) + "\n")
     temp.replace(args.output)

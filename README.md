@@ -9,6 +9,8 @@ Four separate mosaics of the Orion Nebula from Roman WFI program 1083. F062, F10
 | F158 | 24 | 432 | 7,058.63 s |
 | F213 | 24 | 432 | 7,058.63 s |
 
+The [cleaned F062 and F213 reruns](orion/RUN_20261210.md#cleaned-f062-and-f213-reruns) each use 431 inputs after excluding one misregistered detector image per band.
+
 The per-pixel depth depends on coverage, DQ, and clipping. Use the `EXPTIME` extension for the actual depth. The fixed reference grid is **74,884 × 71,694** pixels at **0.110 arcsec/pixel**.
 
 - [Pipeline details and reproduction commands](orion/PIPELINE.md)
