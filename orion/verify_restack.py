@@ -36,10 +36,16 @@ def verify(directory, band, reference, original):
     assert model in {"SHAREDQ", "SHRQSIB"}
     assert record["astrometric_model"] == model and record["model_registered"] == ninputs
     recovery_path = directory / "sibling_recovery.json"
+    astrometry = [row["astrometry"] for row in grid["inputs"]]
+    shared_astrometry = [row for row in astrometry if not row.get("overlap_validated")]
     if model == "SHRQSIB":
         recovery = json.loads(recovery_path.read_text())
         assert recovery["agreement_confirmed"] and grid["sibling_registered"] == 1
         assert record["sibling_registered"] == 1
+        recovered, = (row for row in astrometry if row.get("overlap_validated"))
+        assert all(recovered[key] == value for key, value in recovery.items())
+    else:
+        assert len(shared_astrometry) == ninputs
     assert ninputs == 432 - len(excluded)
     assert not set(excluded) & {Path(row["path"]).name for row in grid["inputs"]}
     assert grid["wcs_header"] == reference["wcs_header"] and grid["shape"] == reference["shape"]
@@ -69,9 +75,9 @@ def verify(directory, band, reference, original):
                                      "model_registered", "rejected_samples", "sky_spline")}
     compact["file"] = product.name
     compact["maximum_wcs_round_trip_error_pixels"] = max(
-        r["astrometry"]["inverse_error_pixels"] for r in grid["inputs"])
+        row["inverse_error_pixels"] for row in astrometry)
     compact["maximum_model_correction_pixels"] = max(
-        r["astrometry"]["max_correction_pixels"] for r in grid["inputs"])
+        row["max_correction_pixels"] for row in shared_astrometry)
     compact["excluded_inputs"] = excluded
     compact["astrometric_model"] = model
     if model == "SHRQSIB":
