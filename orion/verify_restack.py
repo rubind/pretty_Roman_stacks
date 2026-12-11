@@ -48,9 +48,12 @@ def verify(directory, band, reference, original):
         assert hdus["EXPTIME"].header["BUNIT"] == "s"
         rng = np.random.default_rng(20261210)
         rows, cols = reference["shape"]
-        y = rng.integers(0, rows, 4096)
-        x = rng.integers(0, cols, 4096)
+        # Assembly already checks independently scattered pixels. Sample
+        # short runs here to avoid thousands of tiny random Lustre reads.
+        y = rng.integers(0, rows, 64)[:, None]
+        x = rng.integers(0, cols - 7, 64)[:, None] + np.arange(8)
         valid = hdus["NINPUT"].data[y, x] > 0
+        assert valid.any()
         assert np.array_equal(np.isfinite(hdus["SCI"].data[y, x]), valid)
         assert np.array_equal(hdus["EXPTIME"].data[y, x] > 0, valid)
     compact = {k: record[k] for k in ("shape", "bytes", "valid_pixels", "center", "gaia_refined",
@@ -75,13 +78,14 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--subset", action="append", default=[], metavar="BAND=DIRECTORY",
                         help="Use the subset directory for this band")
+    parser.add_argument("--only", nargs="+", choices=BANDS, help="Verify only these bands")
     args = parser.parse_args()
     subsets = {band.lower(): Path(path) for band, path in (value.split("=", 1) for value in args.subset)}
     if set(subsets) - set(BANDS):
         parser.error("Unknown filter in --subset")
     reference = json.loads((args.run_directory / "reference_grid.json").read_text())
     report = {"environment": versions(), "reference_grid": reference, "bands": {}}
-    for band in BANDS:
+    for band in args.only or BANDS:
         original = args.run_directory / band
         report["bands"][band.upper()] = verify(subsets.get(band, original), band, reference, original)
     temp = args.output.with_suffix(".tmp")

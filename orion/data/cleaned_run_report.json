@@ -1,0 +1,292 @@
+{
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "astropy": "8.0.1",
+    "asdf": "5.4.0",
+    "gwcs": "1.0.3",
+    "photutils": "3.0.0",
+    "matplotlib": "3.11.2",
+    "asdf-astropy": "0.11.0",
+    "asdf-wcs-schemas": "0.5.0",
+    "asdf-transform-schemas": "0.6.0",
+    "roman-datamodels": "1.1.0",
+    "rad": "1.1.0"
+  },
+  "reference_grid": {
+    "shape": [
+      71694,
+      74884
+    ],
+    "wcs_header": {
+      "WCSAXES": 2,
+      "CRPIX1": 39202.0,
+      "CRPIX2": 14456.0,
+      "CDELT1": -3.0555555555556e-05,
+      "CDELT2": 3.0555555555556e-05,
+      "CUNIT1": "deg",
+      "CUNIT2": "deg",
+      "CTYPE1": "RA---TAN",
+      "CTYPE2": "DEC--TAN",
+      "CRVAL1": 83.825411409779,
+      "CRVAL2": -6.029762070345,
+      "LONPOLE": 180.0,
+      "LATPOLE": -6.029762070345,
+      "MJDREF": 0.0,
+      "RADESYS": "ICRS"
+    },
+    "pixel_scale_arcsec": 0.11
+  },
+  "bands": {
+    "F062": {
+      "shape": [
+        71694,
+        74884
+      ],
+      "bytes": 107374708800,
+      "valid_pixels": 2963634074,
+      "center": {
+        "ninput": 4,
+        "exptime_s": 1176.43896
+      },
+      "gaia_refined": 431,
+      "model_registered": 431,
+      "rejected_samples": 37189,
+      "sky_spline": {
+        "applied": true,
+        "constrained_images": 431,
+        "overlap_cells": 34625,
+        "heldout_cells": 6972,
+        "heldout_edge_cells": 5082,
+        "before_mjysr": 0.024503130935907655,
+        "after_mjysr": 0.02307877843941015,
+        "edge_before_mjysr": 0.02332377149117978,
+        "edge_after_mjysr": 0.022013903879133413,
+        "max_abs_node_mjysr": 0.016781704012614678,
+        "max_abs_mean_node_mjysr": 3.6520255915800597e-17,
+        "node_prior_mjysr": 0.004,
+        "curvature_prior_mjysr": [
+          0.0015,
+          0.003
+        ],
+        "bright_overlap": {
+          "samples": 1743,
+          "before_mjysr": 0.13005036254121174,
+          "after_mjysr": 0.12810258267794342,
+          "scene_threshold_mjysr": 0.47810161113739014
+        },
+        "applied_scale": 0.75,
+        "object_masking": false,
+        "sky_zero_point": "original calibrated images",
+        "max_mapping_error_pixels": 0.17977362516921677
+      },
+      "file": "orion_f062_stack.fits",
+      "maximum_wcs_round_trip_error_pixels": 0.00732998159948867,
+      "maximum_model_correction_pixels": 0.12619270712606465,
+      "excluded_inputs": [
+        "r0108303005001002004_0001_wfi03_f062_cal.asdf"
+      ],
+      "overlap_astrometry": []
+    },
+    "F106": {
+      "shape": [
+        71694,
+        74884
+      ],
+      "bytes": 107374708800,
+      "valid_pixels": 2963586523,
+      "center": {
+        "ninput": 4,
+        "exptime_s": 1176.43896
+      },
+      "gaia_refined": 431,
+      "model_registered": 432,
+      "rejected_samples": 40543,
+      "sky_spline": {
+        "applied": true,
+        "constrained_images": 432,
+        "overlap_cells": 34807,
+        "heldout_cells": 7014,
+        "heldout_edge_cells": 5118,
+        "before_mjysr": 0.008733389352708232,
+        "after_mjysr": 0.007500442772237838,
+        "edge_before_mjysr": 0.008766819061048117,
+        "edge_after_mjysr": 0.007624107431953471,
+        "max_abs_node_mjysr": 0.024898406484641016,
+        "max_abs_mean_node_mjysr": 3.741802553245575e-17,
+        "node_prior_mjysr": 0.004,
+        "curvature_prior_mjysr": [
+          0.0015,
+          0.003
+        ],
+        "bright_overlap": {
+          "samples": 1754,
+          "before_mjysr": 0.028405916080564808,
+          "after_mjysr": 0.025950288662618882,
+          "scene_threshold_mjysr": 0.46419285237789154
+        },
+        "applied_scale": 0.75,
+        "object_masking": false,
+        "sky_zero_point": "original calibrated images",
+        "max_mapping_error_pixels": 0.17977401684816752
+      },
+      "file": "orion_f106_stack.fits",
+      "maximum_wcs_round_trip_error_pixels": 0.007329990870926435,
+      "maximum_model_correction_pixels": 0.20031045668742237,
+      "excluded_inputs": [],
+      "overlap_astrometry": [
+        {
+          "file": "r0108303005001003008_0002_wfi14_f106_cal.asdf",
+          "detections": 382,
+          "overlapping_inputs": 18,
+          "reference_stars_in_tile": 4,
+          "matches": 0,
+          "agreement_confirmed": false
+        }
+      ]
+    },
+    "F158": {
+      "shape": [
+        71694,
+        74884
+      ],
+      "bytes": 107374708800,
+      "valid_pixels": 2963497991,
+      "center": {
+        "ninput": 4,
+        "exptime_s": 1176.43896
+      },
+      "gaia_refined": 430,
+      "model_registered": 432,
+      "rejected_samples": 63872,
+      "sky_spline": {
+        "applied": true,
+        "constrained_images": 432,
+        "overlap_cells": 34800,
+        "heldout_cells": 7016,
+        "heldout_edge_cells": 5119,
+        "before_mjysr": 0.010228404084991231,
+        "after_mjysr": 0.009057095998947795,
+        "edge_before_mjysr": 0.010497284757932178,
+        "edge_after_mjysr": 0.009435797104142723,
+        "max_abs_node_mjysr": 0.020069673879319287,
+        "max_abs_mean_node_mjysr": 2.0494683705402494e-17,
+        "node_prior_mjysr": 0.004,
+        "curvature_prior_mjysr": [
+          0.0015,
+          0.003
+        ],
+        "bright_overlap": {
+          "samples": 1754,
+          "before_mjysr": 0.027241613831121104,
+          "after_mjysr": 0.024910710848897368,
+          "scene_threshold_mjysr": 0.5157288163900375
+        },
+        "applied_scale": 0.75,
+        "object_masking": false,
+        "sky_zero_point": "original calibrated images",
+        "max_mapping_error_pixels": 0.17978673545977558
+      },
+      "file": "orion_f158_stack.fits",
+      "maximum_wcs_round_trip_error_pixels": 0.007329999681114646,
+      "maximum_model_correction_pixels": 0.24252948192071713,
+      "excluded_inputs": [],
+      "overlap_astrometry": [
+        {
+          "file": "r0108303005001004001_0002_wfi14_f158_cal.asdf",
+          "detections": 766,
+          "overlapping_inputs": 17,
+          "reference_stars_in_tile": 4,
+          "matches": 2,
+          "median_offset_xy": [
+            0.020965456505621205,
+            -0.007980724014274188
+          ],
+          "median_residual_pixels": 0.027281991973682713,
+          "p90_residual_pixels": 0.03478790453564116,
+          "agreement_confirmed": false
+        },
+        {
+          "file": "r0108303005001004001_0003_wfi11_f158_cal.asdf",
+          "detections": 804,
+          "overlapping_inputs": 15,
+          "reference_stars_in_tile": 2,
+          "matches": 1,
+          "median_offset_xy": [
+            -0.005640669884996896,
+            -0.013876900642117107
+          ],
+          "median_residual_pixels": 0.014979503602679932,
+          "p90_residual_pixels": 0.014979503602679932,
+          "agreement_confirmed": false
+        }
+      ]
+    },
+    "F213": {
+      "shape": [
+        71694,
+        74884
+      ],
+      "bytes": 107374708800,
+      "valid_pixels": 2962541263,
+      "center": {
+        "ninput": 4,
+        "exptime_s": 1176.43896
+      },
+      "gaia_refined": 430,
+      "model_registered": 431,
+      "rejected_samples": 44715,
+      "sky_spline": {
+        "applied": true,
+        "constrained_images": 431,
+        "overlap_cells": 34610,
+        "heldout_cells": 6971,
+        "heldout_edge_cells": 5086,
+        "before_mjysr": 0.03628164819910591,
+        "after_mjysr": 0.03392119753279126,
+        "edge_before_mjysr": 0.03711214834129765,
+        "edge_after_mjysr": 0.03479235716998582,
+        "max_abs_node_mjysr": 0.008347923059442285,
+        "max_abs_mean_node_mjysr": 3.1576193387255324e-17,
+        "node_prior_mjysr": 0.004,
+        "curvature_prior_mjysr": [
+          0.0015,
+          0.003
+        ],
+        "bright_overlap": {
+          "samples": 1743,
+          "before_mjysr": 0.059406055820480856,
+          "after_mjysr": 0.057395344724454844,
+          "scene_threshold_mjysr": 1.5303635001182556
+        },
+        "applied_scale": 0.75,
+        "object_masking": false,
+        "sky_zero_point": "original calibrated images",
+        "max_mapping_error_pixels": 0.17976971135881897
+      },
+      "file": "orion_f213_stack.fits",
+      "maximum_wcs_round_trip_error_pixels": 0.007329999122462098,
+      "maximum_model_correction_pixels": 0.259095995959703,
+      "excluded_inputs": [
+        "r0108303005001001002_0001_wfi16_f213_cal.asdf"
+      ],
+      "overlap_astrometry": [
+        {
+          "file": "r0108303005001001001_0001_wfi13_f213_cal.asdf",
+          "detections": 911,
+          "overlapping_inputs": 19,
+          "reference_stars_in_tile": 9,
+          "matches": 8,
+          "median_offset_xy": [
+            -0.3970448468250751,
+            0.4850983901159225
+          ],
+          "median_residual_pixels": 0.6722367147215005,
+          "p90_residual_pixels": 0.8718774757692097,
+          "agreement_confirmed": false
+        }
+      ]
+    }
+  }
+}
