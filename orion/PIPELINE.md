@@ -55,7 +55,7 @@ The optional SCI-only exporter uses `fpack -g2 -q 0` for lossless GZIP_2 FITS ti
 
 ## Reproduce the mosaics
 
-The production run uses Koa Slurm, the `shared,kill-shared` partitions, and `$HOME/.conda/envs/stenv/bin/python`. Use Python 3.12 with NumPy, SciPy, Astropy, ASDF, GWCS, Photutils, Matplotlib, and the ASDF Astropy/GWCS/Roman schema packages needed to read these products. Downloads require `curl`; optional compression requires CFITSIO's `fpack`. Exact installed versions for this run are recorded with its results.
+The production run uses Koa Slurm, the `shared,kill-shared` partitions, and `$HOME/.conda/envs/stenv/bin/python`. Use Python 3.12 with NumPy, SciPy, Astropy, ASDF, GWCS, Photutils, Matplotlib, and the ASDF Astropy/GWCS/Roman schema packages needed to read these products. Downloads require `curl`; optional compression requires CFITSIO's `fpack`. See the [2026-12-10 run notes](RUN_20261210.md) for the model-only detector checks.
 
 Set paths before running the commands below. Keep a fresh output directory per filter and per astrometric solution. The submitted stages are registration, tile resampling, sky fitting, slab reduction, and assembly. The script writes the Slurm IDs to `jobs.txt`.
 
