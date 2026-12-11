@@ -23,7 +23,7 @@ Each component has the basis `1, u, v, u², uv, v²`, with normalized telescope 
 
 The archived model includes validation in which the shared terms are learned from other exposures and the held exposure's pointing shift is fit with the other SCAs. Median star residuals are 0.0653, 0.0733, 0.0686, and 0.0681 pixel for F062 through F213. The model supplies all 1,728 corrections. The largest evaluated detector-corner shift was about 0.259 pixel.
 
-The registration stage inserts the correction after the archive GWCS V2/V3 frame, numerically fits the near-identity inverse over each detector, and checks a separate forward/inverse grid after ASDF serialization. Native science pixel values are resampled only in the following stage. The archived pre-model alignment audit identifies the six model-only images. An overlap check compares the six against Gaia-identified stars measured in overlapping images, requiring detections of each reference star in at least two other images.
+The registration stage inserts the correction after the archive GWCS V2/V3 frame, numerically fits the near-identity inverse over each detector, and checks a separate forward/inverse grid after ASDF serialization. Native science pixel values are resampled only in the following stage. The archived pre-model alignment audit identifies the six model-only images. An overlap check compares the six against Gaia-identified stars measured in overlapping images, requiring detections of each reference star in at least two other images. The [recovery reruns](RUN_20261210.md#recovery-of-the-two-excluded-detector-images) use the same-exposure pointing solution for the two large-offset inputs and validate the result before resampling.
 
 ## 3. Shared output grid and masked resampling
 

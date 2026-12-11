@@ -32,7 +32,14 @@ def verify(directory, band, reference, original):
     ninputs = len(grid["inputs"])
     subset = directory / "subset.json"
     excluded = json.loads(subset.read_text())["excluded"] if subset.exists() else []
-    assert record["astrometric_model"] == "SHAREDQ" and record["model_registered"] == ninputs
+    model = grid["astrometric_model"]
+    assert model in {"SHAREDQ", "SHRQSIB"}
+    assert record["astrometric_model"] == model and record["model_registered"] == ninputs
+    recovery_path = directory / "sibling_recovery.json"
+    if model == "SHRQSIB":
+        recovery = json.loads(recovery_path.read_text())
+        assert recovery["agreement_confirmed"] and grid["sibling_registered"] == 1
+        assert record["sibling_registered"] == 1
     assert ninputs == 432 - len(excluded)
     assert not set(excluded) & {Path(row["path"]).name for row in grid["inputs"]}
     assert grid["wcs_header"] == reference["wcs_header"] and grid["shape"] == reference["shape"]
@@ -40,7 +47,9 @@ def verify(directory, band, reference, original):
         assert [h.name for h in hdus] == list(PLANES)
         for h in hdus:
             assert h.header["BITPIX"] == PLANES[h.name]
-            assert h.header["ASTMODEL"] == "SHAREDQ" and h.header["NMODEL"] == ninputs and h.header["NCOMBINE"] == ninputs
+            assert h.header["ASTMODEL"] == model and h.header["NMODEL"] == ninputs and h.header["NCOMBINE"] == ninputs
+            if model == "SHRQSIB":
+                assert h.header["NSIBWCS"] == 1
             assert h.header["FILTER"] == band.upper() and list(h.shape) == reference["shape"]
             assert all(h.header[k] == v for k, v in reference["wcs_header"].items())
             assert h.header["CHECKSUM"] != "0000000000000000" and "DATASUM" in h.header
@@ -64,8 +73,14 @@ def verify(directory, band, reference, original):
     compact["maximum_model_correction_pixels"] = max(
         r["astrometry"]["max_correction_pixels"] for r in grid["inputs"])
     compact["excluded_inputs"] = excluded
+    compact["astrometric_model"] = model
+    if model == "SHRQSIB":
+        compact["sibling_recovery"] = recovery
+    overlap = directory / "overlap_astrometry.json"
+    if not overlap.exists():
+        overlap = original / "overlap_astrometry.json"
     compact["overlap_astrometry"] = [
-        row for row in json.loads((original / "overlap_astrometry.json").read_text())
+        row for row in json.loads(overlap.read_text())
         if row["file"] not in excluded
     ]
     print(band.upper(), "verified", compact["valid_pixels"], "covered pixels", flush=True)

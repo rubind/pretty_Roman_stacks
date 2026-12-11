@@ -277,7 +277,9 @@ def header_for(grid_info, sky_stats, index, name, dtype, unit):
     header['NGAIA'] = grid_info['gaia_refined']
     if grid_info.get('astrometric_model'):
         header['ASTMODEL'] = (grid_info['astrometric_model'], 'Shared Gaia focal-plane solution')
-        header['NMODEL'] = (grid_info['model_registered'], 'Inputs registered by shared model')
+        header['NMODEL'] = (grid_info['model_registered'], 'Inputs with modeled registration')
+        if grid_info.get('sibling_registered'):
+            header['NSIBWCS'] = (grid_info['sibling_registered'], 'Inputs using a same-exposure peer WCS')
     header['SPLNSKY'] = sky_stats['applied']
     header['SKYDAMP'] = sky_stats['applied_scale']
     header['SKYMETH'] = 'RELSPLIN'
@@ -412,6 +414,7 @@ def assemble():
                                    center=center_depth, gaia_refined=grid_info['gaia_refined'],
                                    astrometric_model=grid_info.get('astrometric_model'),
                                    model_registered=grid_info.get('model_registered'),
+                                   sibling_registered=grid_info.get('sibling_registered', 0),
                                    astrometry_model_sha256=grid_info.get('astrometry_model_sha256'),
                                    inputs=len(grid_info['inputs']), rejected_samples=sum(r['rejected_samples'] for r in reports),
                                    pixel_scale_arcsec=SCALE, reference_pixel_offset=grid_info['reference_pixel_offset'],
